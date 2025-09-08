@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PicoPad – Dein KI-Haustier</title>
+  <style>
+    body {
+      font-family: "Comic Sans MS", "Arial", sans-serif;
+      background: linear-gradient(135deg, #f9a8d4, #a5b4fc, #6ee7b7);
+      background-size: 400% 400%;
+      animation: gradient 12s ease infinite;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    @keyframes gradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      padding: 30px;
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #6d28d9;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    input, button, select {
+      padding: 10px 15px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      margin: 8px 0;
+      width: 80%;
+    }
+
+    button {
+      background-color: #6d28d9;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #4c1d95;
+    }
+
+    .pet-preview {
+      margin-top: 20px;
+      font-size: 4rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🐾 Willkommen bei PicoPad 🐾</h1>
+    <p>Erstelle dein eigenes KI-Haustier!</p>
+
+    <input type="text" id="petName" placeholder="Name deines Haustiers eingeben" />
+    <input type="text" id="petPrompt" placeholder="Beschreibe dein Haustier (Prompt)" />
+    <select id="petLanguage">
+      <option value="de">Deutsch</option>
+      <option value="en">Englisch</option>
+      <option value="ja">Japanisch</option>
+      <option value="zh">Chinesisch</option>
+      <option value="ru">Russisch</option>
+    </select>
+    <button onclick="createPet()">Haustier erstellen</button>
+
+    <div id="preview" class="pet-preview"></div>
+  </div>
+
+  <script>
+    function createPet() {
+      const name = document.getElementById("petName").value;
+      const prompt = document.getElementById("petPrompt").value;
+      const language = document.getElementById("petLanguage").value;
+
+      if (!name || !prompt) {
+        alert("Bitte gib einen Namen und eine Beschreibung ein!");
+        return;
+      }
+
+      document.getElementById("preview").innerHTML = 
+        "🎉 Dein Haustier <b>" + name + "</b> wurde erstellt!<br>" +
+        "🌍 Sprache: " + language + "<br>" +
+        "✨ Beschreibung: " + prompt;
+    }
+  </script>
+</body>
+</html>
